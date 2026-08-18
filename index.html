@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="নির্ভরযোগ্য রড ও সিমেন্টের ডিলার। সঠিক মাপ ও ন্যায্য মূল্যে নির্মাণ সামগ্রী সরবরাহে আমরা বিশ্বস্ত।" />
+    <title>আপনার দোকানের নাম | প্রিমিয়াম রড ও সিমেন্ট</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- ==============================================
+         CSS STYLES (Pro Design)
+         ============================================== -->
+    <style>
+        /* ---------- Design Tokens ---------- */
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #141414;
+            --dark: #222222;
+            --gray-900: #222;
+            --gray-800: #2a2a2a;
+            --gray-700: #3a3a3a;
+            --steel: #5a5a5a;
+            --gray-500: #888;
+            --gray-200: #e5e5e5;
+            --off-white: #f8f9fa;
+            --white: #ffffff;
+            --accent: #d4202f;
+            --accent-dark: #a81823;
+            --accent-light: #ff3a4a;
+
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Inter', sans-serif;
+
+            --container: 1240px;
+            --container-pad: 24px;
+            --radius: 8px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-hover: 0 15px 40px rgba(212, 32, 47, 0.15);
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+            --header-h: 85px;
+            --topbar-h: 40px;
+        }
+
+        /* ---------- Reset & Basics ---------- */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; font-family: var(--font-body); font-size: 16px;
+            line-height: 1.6; color: var(--gray-800); background: var(--white);
+            overflow-x: hidden; -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        button { font-family: inherit; cursor: pointer; border: 0; background: none; outline: none; }
+
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; margin: 0 0 0.5em; color: var(--charcoal); }
+        p { margin: 0 0 1em; }
+
+        /* ---------- Layout ---------- */
+        .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--container-pad); }
+        .section { padding: 90px 0; }
+        .section--alt { background: var(--off-white); }
+        .section__header { text-align: center; max-width: 760px; margin: 0 auto 50px; }
+        .section__title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .section__sub { color: var(--steel); font-size: 1.1rem; }
+        
+        .eyebrow {
+            display: inline-block; font-family: var(--font-display); font-size: 0.9rem;
+            font-weight: 500; letter-spacing: 2px; color: var(--accent);
+            margin-bottom: 12px; text-transform: uppercase; position: relative;
+            padding-left: 40px;
+        }
+        .eyebrow::before {
+            content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+            width: 30px; height: 2px; background: var(--accent);
+        }
+        .accent { color: var(--accent); }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 30px;
+            font-family: var(--font-display); font-size: 1rem; font-weight: 500;
+            letter-spacing: 1.5px; border-radius: var(--radius); transition: all 0.3s var(--ease);
+            text-transform: uppercase;
+        }
+        .btn--primary { background: var(--accent); color: var(--white); box-shadow: 0 4px 15px rgba(212,32,47,0.3); }
+        .btn--primary:hover { background: var(--accent-dark); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(212,32,47,0.4); }
+        .btn--ghost { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn--ghost:hover { background: var(--white); color: var(--charcoal); transform: translateY(-3px); }
+
+        /* ---------- Top Bar ---------- */
+        .top-bar { background: var(--charcoal); color: var(--gray-200); font-size: 0.85rem; height: var(--topbar-h); display: flex; align-items: center; }
+        .top-bar__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .top-bar__info { display: flex; gap: 24px; flex-wrap: wrap; }
+        .top-bar__info i { color: var(--accent-light); margin-right: 8px; font-size: 0.9rem; }
+
+        /* ---------- Header / Navbar ---------- */
+        .header {
+            position: sticky; top: 0; background: rgba(255, 255, 255, 0.98); z-index: 100;
+            height: var(--header-h); display: flex; align-items: center; border-bottom: 1px solid var(--gray-200);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); backdrop-filter: blur(10px);
+        }
+        .header__inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo__icon { font-size: 2.2rem; color: var(--accent); }
+        .logo__text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo__name { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--charcoal); letter-spacing: 1px; }
+        .logo__sub { font-size: 0.75rem; color: var(--steel); font-weight: 500; letter-spacing: 1px; }
+
+        .nav { display: flex; align-items: center; gap: 35px; }
+        .nav__list { display: flex; gap: 30px; align-items: center; }
+        .nav__link {
+            font-family: var(--font-display); font-size: 1.05rem; font-weight: 500;
+            color: var(--gray-900); transition: all 0.3s var(--ease); text-transform: uppercase; letter-spacing: 1px;
+            position: relative; padding-bottom: 5px;
+        }
+        .nav__link::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--accent); transition: width 0.3s var(--ease);
+        }
+        .nav__link:hover::after, .nav__link.active::after { width: 100%; }
+        .nav__link:hover, .nav__link.active { color: var(--accent); }
+        
+        .hamburger { display: none; font-size: 1.8rem; color: var(--charcoal); }
+
+        /* ---------- HERO SLIDER ---------- */
+        .hero {
+            position: relative; height: calc(100vh - var(--header-h) - var(--topbar-h)); min-height: 500px;
+            display: flex; align-items: center; color: var(--white); overflow: hidden; justify-content: flex-start;
+        }
+        .hero__slider { position: absolute; inset: 0; z-index: 0; }
+        .hero__slide {
+            position: absolute; inset: 0; background-size: cover; background-position: center;
+            opacity: 0; visibility: hidden; transition: opacity 1.5s ease-in-out, visibility 1.5s;
+            transform: scale(1);
+        }
+        .hero__slide.active {
+            opacity: 1; visibility: visible;
+            animation: zoomEffect 12s linear infinite alternate;
+        }
+        @keyframes zoomEffect {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        
+        .hero__overlay {
+            position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(90deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.4) 100%);
+        }
+        
+        /* Container-এর সাথে লেফট অ্যালাইনমেন্ট ঠিক করা হলো */
+        .hero__content { position: relative; z-index: 2; width: 100%; text-align: left; }
+        .hero__text-wrapper { max-width: 750px; } /* নেগেটিভ মার্জিন মুছে দেওয়া হয়েছে */
+        .hero__title { font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--white); margin-bottom: 20px; text-shadow: 0 4px 15px rgba(0,0,0,0.5); line-height: 1.1; }
+        .hero__desc { font-size: 1.15rem; color: #e5e5e5; margin-bottom: 35px; max-width: 600px; }
+        .hero__actions { display: flex; gap: 15px; justify-content: flex-start; }
+
+        /* ---------- ABOUT SHOP & OWNER (KSRM Style Layout) ---------- */
+        .about__grid { display: flex; flex-direction: column; gap: 60px; }
+        
+        .about-shop { width: 100%; }
+        .about-shop p { font-size: 1.1rem; color: var(--gray-700); line-height: 1.8; margin-bottom: 20px; }
+        .check-list { margin-top: 30px; display: flex; flex-direction: column; gap: 15px; }
+        .check-list li { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; font-weight: 500; color: var(--charcoal); }
+        .check-list i { color: var(--accent); font-size: 1.2rem; }
+
+        /* KSRM Style Premium Owner Section */
+        .about-owner-premium {
+            display: flex; flex-direction: row; align-items: stretch;
+            background: var(--dark); 
+            border-radius: var(--radius); overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15); width: 100%;
+        }
+        
+        .owner-left {
+            flex: 1.2; padding: 60px 50px;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .owner-heading {
+            color: var(--white); font-size: 1.8rem; margin-bottom: 25px;
+            text-transform: uppercase; letter-spacing: 1px; position: relative; padding-bottom: 10px;
+        }
+        .owner-heading::after {
+            content: ""; position: absolute; left: 0; bottom: 0;
+            width: 50px; height: 3px; background: var(--accent);
+        }
+        .owner-quote {
+            color: #ffffff;
+            font-size: 1.1rem; line-height: 1.8;
+            margin-bottom: 0; text-align: justify;
+            opacity: 0.95; 
+        }
+        
+        .owner-right {
+            flex: 0.8; position: relative; min-height: 500px;
+        }
+        .owner-img-large {
+            width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+        }
+        .owner-name-box {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: var(--accent); padding: 25px 30px;
+        }
+        .owner-name-box h4 {
+            color: var(--white); margin: 0 0 5px 0; font-size: 1.5rem;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        .owner-name-box span {
+            color: rgba(255,255,255,0.9); font-size: 0.95rem; font-weight: 500;
+            text-transform: uppercase; letter-spacing: 1px; display: block;
+        }
+
+        /* ---------- WHY US ---------- */
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+        .feature-box {
+            background: var(--white); padding: 40px 30px; border-radius: var(--radius);
+            box-shadow: var(--shadow); transition: all 0.4s var(--ease); border: 1px solid var(--gray-200);
+            position: relative; overflow: hidden;
+        }
+        .feature-box::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease);
+        }
+        .feature-box:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); border-color: transparent; }
+        .feature-box:hover::before { transform: scaleX(1); }
+        
+        .feature-box i { font-size: 3rem; color: var(--accent); margin-bottom: 25px; display: inline-block; }
+        .feature-box h4 { font-size: 1.4rem; margin-bottom: 15px; }
+        .feature-box p { color: var(--steel); font-size: 1rem; margin: 0; }
+
+        /* ---------- PROJECTS GALLERY ---------- */
+        .projects__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .project-card {
+            position: relative; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); aspect-ratio: 4/3; background: #000;
+        }
+        .project-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease), opacity 0.4s; opacity: 0.9; }
+        .project-card:hover img { transform: scale(1.1); opacity: 0.6; }
+        
+        .project-info {
+            position: absolute; bottom: -50px; left: 0; width: 100%; padding: 25px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: var(--white); transition: bottom 0.4s var(--ease);
+        }
+        .project-card:hover .project-info { bottom: 0; }
+        .project-info h4 { color: var(--white); margin: 0 0 5px 0; font-size: 1.3rem; letter-spacing: 1px; }
+        .project-info span { color: var(--accent-light); font-size: 0.9rem; font-weight: 500; }
+
+        /* ---------- FOOTER ---------- */
+        .footer { background: var(--black); color: var(--white); padding: 70px 0 30px; }
+        .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+        
+        .footer h3, .footer__col h4 { color: var(--accent); font-size: 1.8rem; margin-bottom: 15px; }
+        .footer__col h4 { font-size: 1.2rem; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .footer__col h4::after { content: ''; position: absolute; left: 0; bottom: 0; width: 40px; height: 2px; background: var(--accent); }
+        
+        .footer p { color: var(--white); }
+        
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--white); transition: color 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-links i { color: var(--accent); font-size: 0.8rem; }
+        
+        .footer-contact li { display: flex; gap: 15px; margin-bottom: 15px; align-items: flex-start; color: var(--white); }
+        .footer-contact i { color: var(--accent); font-size: 1.2rem; margin-top: 3px; }
+        
+        .footer-bottom { border-top: 1px solid var(--gray-800); padding-top: 25px; text-align: center; font-size: 0.95rem; color: var(--gray-400); }
+
+       /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1024px) {
+            .owner-left { padding: 40px 30px; }
+            .features { gap: 20px; }
+        }
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            .header { height: 75px; }
+            .nav {
+                position: fixed; top: 75px; left: -100%; width: 100%; height: calc(100vh - 75px);
+                background: var(--white); flex-direction: column; justify-content: flex-start; padding: 40px 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: left 0.4s var(--ease);
+            }
+            .nav.is-open { left: 0; }
+            .nav__list { flex-direction: column; width: 100%; gap: 0; }
+            .nav__list li { width: 100%; border-bottom: 1px solid var(--gray-100); }
+            .nav__link { display: block; padding: 15px 0; font-size: 1.2rem; }
+            .hamburger { display: block; }
+            
+            .features, .projects__grid, .footer__grid { grid-template-columns: 1fr; }
+            .hero { min-height: 450px; }
+            .hero__content { padding: 0 20px; text-align: left; }
+            .hero__overlay { background: rgba(0,0,0,0.6); }
+            
+            /* মোবাইল ভিউতে মালিকের সেকশন ঠিক করা */
+            .about-owner-premium { flex-direction: column; }
+            .owner-left { padding: 40px 25px; }
+            .owner-right { min-height: 400px; }
+
+            .project-info { bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 15px; }
+        }
+        
+        /* ---------------------------------------------------
+           মোবাইল ভিউ (Small Mobile) - আপডেট করা হয়েছে
+           --------------------------------------------------- */
+        @media (max-width: 480px) {
+            /* হেডারের লেখা ছোট করা হলো */
+            .logo__name { font-size: 1.3rem; }
+            .logo__sub { font-size: 0.65rem; }
+            .logo__icon { font-size: 1.8rem; }
+            
+            /* হিরো সেকশনের টাইটেল ছোট করা হলো */
+            .hero__title { font-size: 1.8rem; margin-bottom: 15px; }
+            .hero__desc { font-size: 1rem; margin-bottom: 25px; }
+            
+            /* বাটনগুলো পাশাপাশি আনা হলো */
+            .hero__actions { 
+                flex-direction: row; /* পাশাপাশি রাখার জন্য */
+                width: 100%; 
+                gap: 10px; /* বাটনগুলোর মাঝের ফাঁকা জায়গা */
+            }
+            .hero__actions .btn { 
+                flex: 1; /* দুটি বাটন সমান জায়গা নেবে */
+                justify-content: center; 
+                padding: 12px 10px; /* প্যাডিং কমানো হলো যাতে ছোট স্ক্রিনে আঁটে */
+                font-size: 0.85rem; /* ফন্ট সাইজ একটু ছোট করা হলো */
+            }
+            
+            .section__title { font-size: 1.6rem; }
+            .owner-right { min-height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============= TOP BAR ============= -->
+    <div class="top-bar">
+        <div class="container top-bar__inner">
+            <div class="top-bar__info">
+                <span><i class="fa-solid fa-phone"></i> +৮৮০ ১৭০০ ০০০ ০০০</span>
+                <span><i class="fa-solid fa-location-dot"></i> কানাইঘাট রোড, কানাইঘাট, সিলেট</span>
+            </div>
+            <div class="top-bar__info">
+                <span><i class="fa-solid fa-clock"></i> খোলা: সকাল ৮টা - রাত ৮টা</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= HEADER ============= -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shop logo__icon"></i>
+                <div class="logo__text">
+                    <span class="logo__name">মেসার্স সোহাগ এন্টারপ্রাইজ</span>
+                    <span class="logo__sub">নির্ভরযোগ্য রড ও সিমেন্ট ডিলার</span>
+                </div>
+            </a>
+
+            <!-- Hamburger Button -->
+            <button type="button" class="hamburger" id="hamburger"><i class="fa-solid fa-bars-staggered"></i></button>
+
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="#hero" class="nav__link active">হোম</a></li>
+                    <li><a href="#about" class="nav__link">পরিচিতি</a></li>
+                    <li><a href="#projects" class="nav__link">প্রজেক্ট গ্যালারি</a></li>
+                </ul>
+                <a href="tel:+8801700000000" class="btn btn--primary"><i class="fa-solid fa-phone-volume"></i> কল করুন</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============= HERO SLIDER ============= -->
+    <section class="hero" id="hero">
+        <div class="hero__slider">
+            <div class="hero__slide active" style="background-image: url('banner/image1.jpg'); background-color: #2c3e50;"></div>
+            <div class="hero__slide" style="background-image: url('banner/image2.jpg'); background-color: #34495e;"></div>
+            <div class="hero__slide" style="background-image: url('banner/image3.jpg'); background-color: #7f8c8d;"></div>
+            <!-- <div class="hero__slide" style="background-image: url('banner/image4.jpg'); background-color: #95a5a6;"></div> -->
+            <!-- <div class="hero__slide" style="background-image: url('banner/image5.jpg'); background-color: #bdc3c7;"></div> -->
+        </div>
+        <div class="hero__overlay"></div>
+
+        <div class="container hero__content">
+            <div class="hero__text-wrapper">
+                <span class="eyebrow" style="color: #ff3a4a;">নির্মাণে বিশ্বস্ত সঙ্গী</span>
+                <h1 class="hero__title">মজবুত স্বপ্নের ভিত্তি <br><span class="accent">গড়ুন আমাদের সাথে</span></h1>
+                <p class="hero__desc">কানাইঘাটের বুকে সবচেয়ে বিশ্বস্ত রড, সিমেন্ট ও হার্ডওয়্যার সামগ্রীর ডিলার। সঠিক মাপ, ন্যায্য মূল্য এবং সেরা মানের পণ্য নিয়ে আমরা আছি আপনার পাশে।</p>
+                <div class="hero__actions">
+                    <a href="#about" class="btn btn--primary">বিস্তারিত জানুন</a>
+                    <a href="#projects" class="btn btn--ghost">প্রজেক্ট দেখুন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= ABOUT SHOP & OWNER ============= -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section__header">
+                <span class="eyebrow">আমাদের সম্পর্কে</span>
+                <h2 class="section__title">বিশ্বস্ততা ও সুনামের <span class="accent">প্রতিষ্ঠান</span></h2>
+                <p class="section__sub">শুধুমাত্র ব্যবসা নয়, আপনার কষ্টার্জিত টাকায় নির্মিত স্বপ্নের বাড়িকে মজবুত করাই আমাদের প্রধান লক্ষ্য।</p>
+            </div>
+
+            <div class="about__grid">
+                <!-- Shop Info -->
+                <div class="about-shop">
+                    <p>আমাদের প্রতিষ্ঠান দীর্ঘ বছর ধরে অত্র এলাকায় সততা ও সুনামের সাথে ব্যবসা পরিচালনা করে আসছে। আমরা ক্রেতাদের চাহিদা অনুযায়ী দেশের শীর্ষস্থানীয় ব্র্যান্ডের রড (BSRM, AKS, KSRM) এবং সিমেন্ট (Shah Cement, Crown) সহ যাবতীয় হার্ডওয়্যার সামগ্রী সাশ্রয়ী মূল্যে বিক্রয় করি।</p>
+                    <p>যেকোনো স্থাপনা নির্মাণের জন্য প্রয়োজনীয় মালামাল সরাসরি আপনার প্রজেক্ট সাইটে পৌঁছে দেওয়ার সু-ব্যবস্থা আমাদের রয়েছে।</p>
+                    
+                    <ul class="check-list">
+                        <li><i class="fa-solid fa-circle-check"></i> দেশের শীর্ষস্থানীয় ব্র্যান্ডের অরিজিনাল পণ্য।</li>
+                        <li><i class="fa-solid fa-circle-check"></i> অভিজ্ঞ স্টাফ দ্বারা দ্রুত কাস্টমার সার্ভিস।</li>
+                        <li><i class="fa-solid fa-circle-check"></i> পাইকারি ও খুচরা বিক্রয়ের নির্ভরযোগ্য স্থান।</li>
+                    </ul>
+                </div>
+
+                <!-- Owner Profile (Premium KSRM Style Layout) -->
+                <div class="about-owner-premium">
+                    <!-- বাম পাশ: গাঢ় ব্যাকগ্রাউন্ডে বিস্তারিত লেখা -->
+                    <div class="owner-left">
+                        <h3 class="owner-heading">স্বত্বাধিকারীর বার্তা</h3>
+                        <p class="owner-quote">
+                            আপনাদের আন্তরিক স্বাগত জানাচ্ছি। কানাইঘাটের বুকে দীর্ঘ সময় ধরে সততা ও নিষ্ঠার সাথে ব্যবসা পরিচালনা করতে পেরে আমরা গর্বিত। 
+                            <br><br>
+                            ব্যবসা শুধু মুনাফা অর্জনের মাধ্যম নয়, এটি একটি বড় দায়িত্ব। আমরা সবসময় চেষ্টা করি ক্রেতাদের সেরা মানের পণ্যটি সঠিক মাপে ও সঠিক দামে বুঝিয়ে দিতে। একটি টেকসই ও নিরাপদ কাঠামো নির্মাণের জন্য সঠিক মানের রড ও সিমেন্ট নির্বাচন করা অত্যন্ত জরুরি। তাই আমরা কেবল দেশের শীর্ষস্থানীয় ব্র্যান্ডের অরিজিনাল পণ্যই সরবরাহ করে থাকি।
+                            <br><br>
+                            ভবিষ্যতেও আমাদের এই সেবার মান অটুট থাকবে। আপনাদের অটুট বিশ্বাস ও ভালোবাসাই আমাদের পথচলার মূল শক্তি। আমাদের ওপর আস্থা রাখার জন্য আপনাদের সবাইকে আন্তরিক ধন্যবাদ।
+                        </p>
+                    </div>
+                    
+                    <!-- ডান পাশ: বড় ছবি এবং লাল বক্সে নাম -->
+                    <div class="owner-right">
+                        <img src="images/images2.jpeg" alt="মালিক" class="owner-img-large">
+                        <div class="owner-name-box">
+                            <h4>মোঃ মুমিন</h4>
+                            <span>প্রোপ্রাইটর, মেসার্স সোহাগ এন্টারপ্রাইজ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature-box">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <h4>সঠিক মাপ ও ওজন</h4>
+                    <p>ওজনে কোনো প্রকার আপস নয়, আমরা শতভাগ সঠিক মাপ নিশ্চিত করি।</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <h4>ন্যায্য ও সুলভ মূল্য</h4>
+                    <p>বাজার যাচাই করে সবসময় গ্রাহককে সেরা ও ন্যায্য দাম দিতে আমরা বদ্ধপরিকর।</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h4>লোডিং ও ডেলিভারি</h4>
+                    <p>দোকান থেকে সরাসরি আপনার নির্মাণ সাইট পর্যন্ত মালামাল পৌঁছে দেওয়ার সুবিধা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= PROJECTS GALLERY ============= -->
+    <section class="section section--alt" id="projects">
+        <div class="container">
+            <div class="section__header">
+                <span class="eyebrow">প্রজেক্ট গ্যালারি</span>
+                <h2 class="section__title">আমাদের পণ্যে গড়া <span class="accent">স্থাপনা</span></h2>
+                <p class="section__sub">আমাদের সরবরাহকৃত রড ও সিমেন্ট দিয়ে তৈরি হওয়া অত্র এলাকার কিছু মজবুত বিল্ডিং এবং স্থাপনার এক ঝলক।</p>
+            </div>
+
+            <div class="projects__grid">
+                <div class="project-card">
+                    <img src="Project/image1.JPG" alt="প্রজেক্ট ১">
+                    <div class="project-info">
+                        <h4>নতুন জামে মসজিদ</h4>
+                        <span>কানাইঘাট বাজার</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="Project/image2.JPG" alt="প্রজেক্ট ২">
+                    <div class="project-info">
+                        <h4>স্থানীয় মার্কেট ভবন</h4>
+                        <span>বাণিজ্যিক স্থাপনা</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="Project/image3.JPG" alt="প্রজেক্ট ৩">
+                    <div class="project-info">
+                        <h4>আবাসিক বাড়ি নির্মাণ</h4>
+                        <span>ব্যক্তিগত প্রজেক্ট</span>
+                    </div>
+                </div>
+                 <div class="project-card">
+                    <img src="Project/image4.JPG" alt="প্রজেক্ট ৪">
+                    <div class="project-info">
+                        <h4>স্কুল ভবনের কাজ</h4>
+                        <span>সরকারি অনুদানপ্রাপ্ত</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="Project/image5.JPG" alt="প্রজেক্ট ৫">
+                    <div class="project-info">
+                        <h4>মসজিদের দৃষ্টিনন্দন গেট</h4>
+                        <span>নির্মাণাধীন কাজ</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="Project/image6.JPG" alt="প্রজেক্ট ৬">
+                    <div class="project-info">
+                        <h4>বাউন্ডারি ওয়াল নির্মাণ</h4>
+                        <span>নিরাপত্তা বেষ্টনী</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= FOOTER ============= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__about">
+                    <h3>মেসার্স সোহাগ এন্টারপ্রাইজ</h3>
+                    <p>আপনার স্বপ্নের বাড়ি, মার্কেট বা যেকোনো স্থাপনা নির্মাণের জন্য সেরা মানের রড, সিমেন্ট ও হার্ডওয়্যার সামগ্রী সাশ্রয়ী মূল্যে পেতে আমাদের সাথে যোগাযোগ করুন।</p>
+                </div>
+                
+                <div class="footer__col">
+                    <h4>দ্রুত নেভিগেশন</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero"><i class="fa-solid fa-chevron-right"></i> হোম</a></li>
+                        <li><a href="#about"><i class="fa-solid fa-chevron-right"></i> আমাদের সম্পর্কে</a></li>
+                        <li><a href="#projects"><i class="fa-solid fa-chevron-right"></i> প্রজেক্ট গ্যালারি</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__col">
+                    <h4>যোগাযোগের ঠিকানা</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-location-dot"></i> <div>কানাইঘাট রোড, কানাইঘাট<br>সিলেট, বাংলাদেশ।</div></li>
+                        <li><i class="fa-solid fa-phone"></i> <div>+৮৮০ ১৭০০ ০০০ ০০০<br>+৮৮০ ১৮০০ ০০০ ০০০</div></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="year">২০২৬</span> Finalux Tech. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==============================================
+         JAVASCRIPT 
+         ============================================== -->
+    <script>
+        // অটোমেটিক স্লাইডার পরিবর্তনের কোড (পেজ রিফ্রেশ হবে না, শুধু ছবি পাল্টাবে)
+        const slides = document.querySelectorAll('.hero__slide');
+        let currentSlide = 0;
+        const slideInterval = 5000; // ৫ সেকেন্ড
+
+        if (slides.length > 1) {
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, slideInterval);
+        }
+
+        // স্মুথ স্ক্রলিং 
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault(); 
+                
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+                
+                // মোবাইল মেনু খোলা থাকলে লিংকে ক্লিক করার পর বন্ধ হয়ে যাবে
+                const nav = document.getElementById('nav');
+                if (nav.classList.contains('is-open')) {
+                    nav.classList.remove('is-open');
+                }
+            });
+        });
+
+        // মোবাইল মেনু টগল
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('is-open');
+        });
+
+        // হেডার স্ক্রল ইফেক্ট
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
+            }
+        });
+
+        // বর্তমান বছর (বাংলায়)
+        const yearEl = document.getElementById('year');
+        const banglaDigits = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+        const currentYear = String(new Date().getFullYear()).replace(/\d/g, x => banglaDigits[x]);
+        if (yearEl) yearEl.textContent = currentYear;
+    </script>
+</body>
+</html>
